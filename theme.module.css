@@ -494,24 +494,25 @@
   --semantic-color-text-code-variable: #141423;
 }
 }
-:root:is(.day, .haze)[data-color-scheme="light"] :is([data-transcript-sender], [data-subagents-summary]) {
-  --semantic-color-text-primary: #5137b0;
-  --semantic-color-text-secondary: #5137b0;
+/* Leave label and status colours to Pi. The clickable sender nests its icon in a button. */
+:root:is(.day, .haze)[data-color-scheme="light"]
+  :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
+  margin-inline-end: 6px;
 }
 @media (prefers-color-scheme: light) {
-:root:is(.day, .haze):not([data-color-scheme]) :is([data-transcript-sender], [data-subagents-summary]) {
-  --semantic-color-text-primary: #5137b0;
-  --semantic-color-text-secondary: #5137b0;
+:root:is(.day, .haze):not([data-color-scheme])
+  :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
+  margin-inline-end: 6px;
 }
 }
-:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] :is([data-transcript-sender], [data-subagents-summary]) {
-  --semantic-color-text-primary: #dac8ff;
-  --semantic-color-text-secondary: #dac8ff;
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"]
+  :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
+  margin-inline-end: 6px;
 }
 @media (prefers-color-scheme: dark) {
-:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) :is([data-transcript-sender], [data-subagents-summary]) {
-  --semantic-color-text-primary: #dac8ff;
-  --semantic-color-text-secondary: #dac8ff;
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme])
+  :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
+  margin-inline-end: 6px;
 }
 }
 

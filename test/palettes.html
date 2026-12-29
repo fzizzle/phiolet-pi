@@ -9,7 +9,9 @@
 </style>
 <!-- Synthetic probes, not Pi artwork. -->
 <svg aria-hidden="true" viewBox="0 0 4 4" shape-rendering="crispEdges" width="16" height="16"><rect width="4" height="4" fill="rgb(228 0 0)"/></svg>
-<div data-transcript-sender="agent">Agent</div>
+<div data-transcript-sender="agent"><svg></svg>Agent</div>
+<div data-transcript-sender="subagent"><button data-transcript-sender-open="1" style="color:inherit"><svg></svg>Subagent</button></div>
+<span id="normal" style="color:var(--semantic-color-text-secondary)">Normal</span>
 <div data-subagents-summary>
   <span aria-hidden="true" data-working></span><span aria-hidden="true" id="idle"></span>
   <span data-subagents-count="all">3</span><span data-subagents-count="failed">1</span>
@@ -67,12 +69,15 @@ for (const [name, canvas] of Object.entries(palettes)) {
   check(fills.size === 3, 'distinct mark colours');
   check(css('[data-working]').filter.includes('#fzizzle-phiolet-' + (day ? name : 'night')), 'working palette');
   check(css('#idle').getPropertyValue('--working-dot').trim() === label, 'idle dots');
-  check(css('[data-transcript-sender]').color === rgb, 'sender');
-  check(css('[data-subagents-count=all]').color === rgb, 'count');
+  for (const selector of ['[data-transcript-sender=agent]', '[data-transcript-sender-open]']) {
+    check(css(selector).color === css('#normal').color, 'sender text');
+    check(css(selector + ' > svg').marginInlineEnd === '6px', 'sender gap');
+  }
+  check(css('[data-subagents-count=all]').color === css('#normal').color, 'count');
   check(css('[data-subagents-count=failed]').color === 'rgb(255, 0, 0)', 'failure');
   for (const bg of ['canvas', 'surface', 'fill-secondary', 'fill-secondary-hover']) {
     const ratio = luminance(label) / luminance(token('background-' + bg));
-    check(Math.max(ratio, 1 / ratio) >= 4.5, bg + ' label contrast');
+    check(Math.max(ratio, 1 / ratio) >= 4.5, bg + ' icon contrast');
   }
 }
 delete root.dataset.colorScheme;
