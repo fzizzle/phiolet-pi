@@ -517,47 +517,138 @@
 
 /* Recolour the existing inline Pi mark. Keep the native working sprite and
    its alpha, timing, position and reduced-motion behaviour intact. */
-:root:is(.day, .haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
-  fill: #5137b0;
+:root:is(.day)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
+  fill: var(--semantic-color-text-code-keyword);
 }
-:root:is(.day, .haze)[data-color-scheme="light"] span[aria-hidden="true"][data-working] {
-  filter: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
+:root:is(.day)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(79 "] {
+  fill: var(--semantic-color-text-code-string);
 }
-:root:is(.day, .haze)[data-color-scheme="light"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+:root:is(.day)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
+  fill: var(--semantic-color-text-code-type);
+}
+:root:is(.day)[data-color-scheme="light"] span[aria-hidden="true"][data-working] {
+  filter: var(--fzizzle-phiolet-day);
+}
+:root:is(.day)[data-color-scheme="light"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
   --working-dot: #5137b0;
   opacity: .8;
 }
 @media (prefers-color-scheme: light) {
-:root:is(.day, .haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
-  fill: #5137b0;
+:root:is(.day):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
+  fill: var(--semantic-color-text-code-keyword);
 }
-:root:is(.day, .haze):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
-  filter: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
+:root:is(.day):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(79 "] {
+  fill: var(--semantic-color-text-code-string);
 }
-:root:is(.day, .haze):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+:root:is(.day):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
+  fill: var(--semantic-color-text-code-type);
+}
+:root:is(.day):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
+  filter: var(--fzizzle-phiolet-day);
+}
+:root:is(.day):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
   --working-dot: #5137b0;
   opacity: .8;
 }
 }
-:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
-  fill: #dac8ff;
+:root:is(.haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
+  fill: var(--semantic-color-text-code-keyword);
+}
+:root:is(.haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(79 "] {
+  fill: var(--semantic-color-text-code-string);
+}
+:root:is(.haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
+  fill: var(--semantic-color-text-code-type);
+}
+:root:is(.haze)[data-color-scheme="light"] span[aria-hidden="true"][data-working] {
+  filter: var(--fzizzle-phiolet-haze);
+}
+:root:is(.haze)[data-color-scheme="light"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+  --working-dot: #5137b0;
+  opacity: .8;
+}
+@media (prefers-color-scheme: light) {
+:root:is(.haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
+  fill: var(--semantic-color-text-code-keyword);
+}
+:root:is(.haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(79 "] {
+  fill: var(--semantic-color-text-code-string);
+}
+:root:is(.haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
+  fill: var(--semantic-color-text-code-type);
+}
+:root:is(.haze):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
+  filter: var(--fzizzle-phiolet-haze);
+}
+:root:is(.haze):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+  --working-dot: #5137b0;
+  opacity: .8;
+}
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
+  fill: var(--semantic-color-text-code-function);
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(79 "] {
+  fill: var(--semantic-color-text-code-string);
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
+  fill: var(--semantic-color-text-code-type);
 }
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] span[aria-hidden="true"][data-working] {
-  filter: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
+  filter: var(--fzizzle-phiolet-night);
 }
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
   --working-dot: #dac8ff;
   opacity: .8;
 }
 @media (prefers-color-scheme: dark) {
-:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
-  fill: #dac8ff;
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
+  fill: var(--semantic-color-text-code-function);
+}
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(79 "] {
+  fill: var(--semantic-color-text-code-string);
+}
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
+  fill: var(--semantic-color-text-code-type);
 }
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
-  filter: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
+  filter: var(--fzizzle-phiolet-night);
 }
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
   --working-dot: #dac8ff;
   opacity: .8;
 }
+}
+
+/* Elanor gives its inline bot, terminal and code glyphs no individual class.
+   Identify only those glyphs by their initial move and command. Never tint
+   negative, interrupted or disabled controls, or replace any SVG content. */
+:root:is(.day, .haze)[data-color-scheme="light"]
+  svg[viewBox="0 -960 960 960"][fill="currentColor"]:not(:is([data-semantic="negative"], [data-status="error"], [data-status="failed"], [data-status="interrupted"], [aria-disabled="true"], :disabled) *)
+  > path:is([d^="M192-384q-40 "], [d^="M168-192q-29.7 "], [d^="M336-240 96-480l"]) {
+  fill: #5137b0;
+}
+@media (prefers-color-scheme: light) {
+:root:is(.day, .haze):not([data-color-scheme])
+  svg[viewBox="0 -960 960 960"][fill="currentColor"]:not(:is([data-semantic="negative"], [data-status="error"], [data-status="failed"], [data-status="interrupted"], [aria-disabled="true"], :disabled) *)
+  > path:is([d^="M192-384q-40 "], [d^="M168-192q-29.7 "], [d^="M336-240 96-480l"]) {
+  fill: #5137b0;
+}
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"]
+  svg[viewBox="0 -960 960 960"][fill="currentColor"]:not(:is([data-semantic="negative"], [data-status="error"], [data-status="failed"], [data-status="interrupted"], [aria-disabled="true"], :disabled) *)
+  > path:is([d^="M192-384q-40 "], [d^="M168-192q-29.7 "], [d^="M336-240 96-480l"]) {
+  fill: #dac8ff;
+}
+@media (prefers-color-scheme: dark) {
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme])
+  svg[viewBox="0 -960 960 960"][fill="currentColor"]:not(:is([data-semantic="negative"], [data-status="error"], [data-status="failed"], [data-status="interrupted"], [aria-disabled="true"], :disabled) *)
+  > path:is([d^="M192-384q-40 "], [d^="M168-192q-29.7 "], [d^="M336-240 96-480l"]) {
+  fill: #dac8ff;
+}
+}
+
+.filters {
+  position: absolute;
+  pointer-events: none;
 }
