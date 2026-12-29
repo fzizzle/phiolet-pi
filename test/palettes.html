@@ -19,9 +19,6 @@
 <output>Not run</output>
 <script>
 const root = document.documentElement;
-for (const name of ['night', 'day', 'haze']) {
-  root.style.setProperty(`--fzizzle-phiolet-${name}`, `url("#fzizzle-phiolet-${name}")`);
-}
 const css = selector => getComputedStyle(document.querySelector(selector));
 const token = key => css('html').getPropertyValue('--semantic-color-' + key).trim();
 function luminance(hex) {
@@ -67,8 +64,16 @@ for (const [name, canvas] of Object.entries(palettes)) {
     check(Math.max(contrast, 1 / contrast) >= 3, 'mark contrast');
   }
   check(fills.size === 3, 'distinct mark colours');
-  check(css('[data-working]').filter.includes('#fzizzle-phiolet-' + (day ? name : 'night')), 'working palette');
-  check(css('#idle').getPropertyValue('--working-dot').trim() === label, 'idle dots');
+  const working = document.querySelector('[data-working]');
+  working.style.backgroundPosition = '-160px 0px';
+  for (const mark of [working, document.querySelector('#idle')]) {
+    const dots = getComputedStyle(mark, '::before');
+    const colors = new Set(dots.backgroundImage.match(/rgb\([^)]+\)/g));
+    check(dots.content !== 'none' && colors.size === 3, 'three dot colours');
+    check(getComputedStyle(mark).backgroundSize === '0px 0px', 'original layer hidden');
+  }
+  const head = getComputedStyle(working, '::after');
+  check(head.backgroundPositionX === '-160px' && head.filter !== 'none', 'working head');
   for (const selector of ['[data-transcript-sender=agent]', '[data-transcript-sender-open]']) {
     check(css(selector).color === css('#normal').color, 'sender text');
     check(css(selector + ' > svg').marginInlineEnd === '6px', 'sender gap');
@@ -85,6 +90,6 @@ root.className = 'standard day';
 const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'standard' : 'day';
 if (token('background-canvas') !== palettes[system]) failures.push('system');
 root.className = '';
-if (css('[data-working]').filter !== 'none' || token('background-canvas')) failures.push('reset');
+if (getComputedStyle(document.querySelector('[data-working]'), '::before').content !== 'none' || token('background-canvas')) failures.push('reset');
 document.querySelector('output').textContent = failures.length ? failures.join(', ') : 'PASS: all seven palettes, system and reset';
 </script>

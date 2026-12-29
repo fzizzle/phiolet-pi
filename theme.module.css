@@ -494,30 +494,57 @@
   --semantic-color-text-code-variable: #141423;
 }
 }
+:root:is(.day, .haze)[data-color-scheme="light"] {
+  --phiolet-dots: "";
+  --phiolet-dot-a: #456b31;
+  --phiolet-dot-b: #0466b3;
+  --phiolet-dot-c: #7058d2;
+  --phiolet-head: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
+}
 /* Leave label and status colours to Pi. The clickable sender nests its icon in a button. */
 :root:is(.day, .haze)[data-color-scheme="light"]
   :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
   margin-inline-end: 6px;
 }
 @media (prefers-color-scheme: light) {
+:root:is(.day, .haze):not([data-color-scheme]) {
+  --phiolet-dots: "";
+  --phiolet-dot-a: #456b31;
+  --phiolet-dot-b: #0466b3;
+  --phiolet-dot-c: #7058d2;
+  --phiolet-head: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
+}
 :root:is(.day, .haze):not([data-color-scheme])
   :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
   margin-inline-end: 6px;
 }
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] {
+  --phiolet-dots: "";
+  --phiolet-dot-a: #ceecbe;
+  --phiolet-dot-b: #87c8ff;
+  --phiolet-dot-c: #dac8ff;
+  --phiolet-head: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
 }
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"]
   :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
   margin-inline-end: 6px;
 }
 @media (prefers-color-scheme: dark) {
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) {
+  --phiolet-dots: "";
+  --phiolet-dot-a: #ceecbe;
+  --phiolet-dot-b: #87c8ff;
+  --phiolet-dot-c: #dac8ff;
+  --phiolet-head: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
+}
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme])
   :is([data-transcript-sender="agent"], [data-transcript-sender="subagent"], [data-transcript-sender-open]) > svg:first-child {
   margin-inline-end: 6px;
 }
 }
 
-/* Recolour the existing inline Pi mark. Keep the native working sprite and
-   its alpha, timing, position and reduced-motion behaviour intact. */
+/* Recolour the existing inline Pi mark. The source cells retain their original shapes. */
 :root:is(.day)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
   fill: var(--semantic-color-text-code-keyword);
 }
@@ -526,13 +553,6 @@
 }
 :root:is(.day)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
   fill: var(--semantic-color-text-code-type);
-}
-:root:is(.day)[data-color-scheme="light"] span[aria-hidden="true"][data-working] {
-  filter: var(--fzizzle-phiolet-day);
-}
-:root:is(.day)[data-color-scheme="light"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
-  --working-dot: #5137b0;
-  opacity: .8;
 }
 @media (prefers-color-scheme: light) {
 :root:is(.day):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
@@ -544,13 +564,6 @@
 :root:is(.day):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
   fill: var(--semantic-color-text-code-type);
 }
-:root:is(.day):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
-  filter: var(--fzizzle-phiolet-day);
-}
-:root:is(.day):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
-  --working-dot: #5137b0;
-  opacity: .8;
-}
 }
 :root:is(.haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
   fill: var(--semantic-color-text-code-keyword);
@@ -560,13 +573,6 @@
 }
 :root:is(.haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
   fill: var(--semantic-color-text-code-type);
-}
-:root:is(.haze)[data-color-scheme="light"] span[aria-hidden="true"][data-working] {
-  filter: var(--fzizzle-phiolet-haze);
-}
-:root:is(.haze)[data-color-scheme="light"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
-  --working-dot: #5137b0;
-  opacity: .8;
 }
 @media (prefers-color-scheme: light) {
 :root:is(.haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
@@ -578,13 +584,6 @@
 :root:is(.haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
   fill: var(--semantic-color-text-code-type);
 }
-:root:is(.haze):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
-  filter: var(--fzizzle-phiolet-haze);
-}
-:root:is(.haze):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
-  --working-dot: #5137b0;
-  opacity: .8;
-}
 }
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
   fill: var(--semantic-color-text-code-function);
@@ -595,13 +594,6 @@
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
   fill: var(--semantic-color-text-code-type);
 }
-:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] span[aria-hidden="true"][data-working] {
-  filter: var(--fzizzle-phiolet-night);
-}
-:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
-  --working-dot: #dac8ff;
-  opacity: .8;
-}
 @media (prefers-color-scheme: dark) {
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(228 "] {
   fill: var(--semantic-color-text-code-function);
@@ -611,13 +603,6 @@
 }
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill^="rgb(234 "] {
   fill: var(--semantic-color-text-code-type);
-}
-:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
-  filter: var(--fzizzle-phiolet-night);
-}
-:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
-  --working-dot: #dac8ff;
-  opacity: .8;
 }
 }
 
@@ -649,7 +634,57 @@
 }
 }
 
-.filters {
+/* Keep the native 20-frame sprite as the moving highlight, over six persistent
+   palette dots. Inherit the host's animated offset, including reduced motion. */
+:root:is(.day, .haze)[data-color-scheme="light"] :is(span[aria-hidden="true"][data-working], [data-subagents-summary] span[aria-hidden="true"]:empty) {
+  background-size: 0 0;
+  position: relative;
+  opacity: 1;
+}
+@media (prefers-color-scheme: light) {
+:root:is(.day, .haze):not([data-color-scheme]) :is(span[aria-hidden="true"][data-working], [data-subagents-summary] span[aria-hidden="true"]:empty) {
+  background-size: 0 0;
+  position: relative;
+  opacity: 1;
+}
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] :is(span[aria-hidden="true"][data-working], [data-subagents-summary] span[aria-hidden="true"]:empty) {
+  background-size: 0 0;
+  position: relative;
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) :is(span[aria-hidden="true"][data-working], [data-subagents-summary] span[aria-hidden="true"]:empty) {
+  background-size: 0 0;
+  position: relative;
+  opacity: 1;
+}
+}
+
+:is(span[aria-hidden="true"][data-working], [data-subagents-summary] span[aria-hidden="true"]:empty)::before {
+  content: var(--phiolet-dots, none);
   position: absolute;
+  inset: 0;
   pointer-events: none;
+  background:
+    radial-gradient(circle at 31% 23%, var(--phiolet-dot-a) 8%, transparent 10%),
+    radial-gradient(circle at 65% 23%, var(--phiolet-dot-c) 8%, transparent 10%),
+    radial-gradient(circle at 31% 50%, var(--phiolet-dot-b) 9%, transparent 12%),
+    radial-gradient(circle at 65% 50%, var(--phiolet-dot-a) 9%, transparent 12%),
+    radial-gradient(circle at 31% 77%, var(--phiolet-dot-c) 8%, transparent 10%),
+    radial-gradient(circle at 65% 77%, var(--phiolet-dot-b) 8%, transparent 10%);
+}
+[data-subagents-summary] span[aria-hidden="true"]:empty:not([data-working])::before {
+  opacity: .8;
+}
+span[aria-hidden="true"][data-working]::after {
+  content: var(--phiolet-dots, none);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: inherit;
+  background-position: inherit;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  filter: var(--phiolet-head);
 }

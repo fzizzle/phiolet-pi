@@ -1,6 +1,6 @@
 # Phiolet for Pi Roam
 
-The [Phiolet](https://github.com/fzizzle/phiolet) palette for Pi Roam's interface and syntax tokens. Violet accents highlight controls and bot, terminal and code icons. Sender and subagent labels keep their normal text colours. The inline Pi mark and six-dot activity animation use a three-colour Phiolet palette: lilac, periwinkle and ice blue in dark mode; violet, indigo and teal in light mode. The plugin styles Pi's existing artwork in place; it doesn't replace or bundle it.
+The [Phiolet](https://github.com/fzizzle/phiolet) palette for Pi Roam's interface and syntax tokens. Violet accents highlight controls and bot, terminal and code icons. Sender and subagent labels keep their normal text colours. The six-dot indicator keeps green, blue and violet dots visible underneath the moving highlight, even at small sizes. The inline Pi mark uses a three-colour Phiolet palette: lilac, periwinkle and ice blue in dark mode; violet, indigo and teal in light mode. The plugin styles Pi's existing artwork in place; it doesn't replace or bundle it.
 
 ## Install
 
