@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Phiolet palette checks</title>
+<link rel="stylesheet" href="../theme.module.css">
+<style>
+  :root { --semantic-color-text-primary: black; --semantic-color-text-secondary: gray; }
+  [data-transcript-sender], [data-subagents-count] { color: var(--semantic-color-text-secondary); }
+  [data-subagents-count=failed] { color: red; }
+</style>
+<!-- Synthetic probes, not Pi artwork. -->
+<svg aria-hidden="true" viewBox="0 0 4 4" shape-rendering="crispEdges" width="16" height="16"><rect width="4" height="4" fill="black"/></svg>
+<div data-transcript-sender="agent">Agent</div>
+<div data-subagents-summary>
+  <span aria-hidden="true" data-working></span><span aria-hidden="true" id="idle"></span>
+  <span data-subagents-count="all">3</span><span data-subagents-count="failed">1</span>
+</div>
+<output>Not run</output>
+<script>
+const root = document.documentElement;
+const css = selector => getComputedStyle(document.querySelector(selector));
+const token = key => css('html').getPropertyValue('--semantic-color-' + key).trim();
+function luminance(hex) {
+  const [r, g, b] = hex.slice(1).match(/../g).map(h => parseInt(h, 16) / 255)
+    .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b + .05;
+}
+const failures = [];
+const palettes = {deep:'#16161e', between:'#191a23', standard:'#1c1d28', light:'#242533', lighter:'#2b2c3d', day:'#eeeff8', haze:'#e4e5f4'};
+for (const [name, canvas] of Object.entries(palettes)) {
+  const day = ['day', 'haze'].includes(name);
+  root.dataset.colorScheme = day ? 'light' : 'dark';
+  root.className = name + (day ? ' standard' : ' day');
+  const label = day ? '#5137b0' : '#dac8ff';
+  const rgb = day ? 'rgb(81, 55, 176)' : 'rgb(218, 200, 255)';
+  const check = (condition, role) => { if (!condition) failures.push(name + ': ' + role); };
+  check(token('background-canvas') === canvas, 'canvas');
+  check(token('text-information') === token('text-link'), 'control accent');
+  check(css('rect').fill === rgb, 'inline mark');
+  check(css('[data-working]').filter !== 'none', 'working tint');
+  check(css('#idle').getPropertyValue('--working-dot').trim() === label, 'idle dots');
+  check(css('[data-transcript-sender]').color === rgb, 'sender');
+  check(css('[data-subagents-count=all]').color === rgb, 'count');
+  check(css('[data-subagents-count=failed]').color === 'rgb(255, 0, 0)', 'failure');
+  for (const bg of ['canvas', 'surface', 'fill-secondary', 'fill-secondary-hover']) {
+    const ratio = luminance(label) / luminance(token('background-' + bg));
+    check(Math.max(ratio, 1 / ratio) >= 4.5, bg + ' label contrast');
+  }
+}
+delete root.dataset.colorScheme;
+root.className = 'standard day';
+const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'standard' : 'day';
+if (token('background-canvas') !== palettes[system]) failures.push('system');
+root.className = '';
+if (css('[data-working]').filter !== 'none' || token('background-canvas')) failures.push('reset');
+document.querySelector('output').textContent = failures.length ? failures.join(', ') : 'PASS: all seven palettes, system and reset';
+</script>

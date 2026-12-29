@@ -1,0 +1,5 @@
+{
+  "name":"fzizzle.phiolet", "title":"Phiolet", "version":"1.0.0",
+  "description":"Phiolet colours for Pi Roam, with five dark and two daylight palettes in personal preferences.",
+  "requires":["pi.preferences","pi.chrome"]
+}

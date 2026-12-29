@@ -1,0 +1,563 @@
+:root.deep[data-color-scheme="dark"] {
+  --semantic-color-background-canvas: #16161e;
+  --semantic-color-background-surface: #111218;
+  --semantic-color-background-fill-secondary: #1e1f28;
+  --semantic-color-background-fill-secondary-hover: #23242e;
+  --semantic-color-background-fill-secondary-active: #2a2b3c;
+  --semantic-color-border-secondary: #292a35;
+  --semantic-color-border-edge: #292a35;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+:root.deep:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #16161e;
+  --semantic-color-background-surface: #111218;
+  --semantic-color-background-fill-secondary: #1e1f28;
+  --semantic-color-background-fill-secondary-hover: #23242e;
+  --semantic-color-background-fill-secondary-active: #2a2b3c;
+  --semantic-color-border-secondary: #292a35;
+  --semantic-color-border-edge: #292a35;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+}
+
+:root.between[data-color-scheme="dark"] {
+  --semantic-color-background-canvas: #191a23;
+  --semantic-color-background-surface: #14151c;
+  --semantic-color-background-fill-secondary: #21222d;
+  --semantic-color-background-fill-secondary-hover: #262733;
+  --semantic-color-background-fill-secondary-active: #2d2e40;
+  --semantic-color-border-secondary: #2d2e3b;
+  --semantic-color-border-edge: #2d2e3b;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+:root.between:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #191a23;
+  --semantic-color-background-surface: #14151c;
+  --semantic-color-background-fill-secondary: #21222d;
+  --semantic-color-background-fill-secondary-hover: #262733;
+  --semantic-color-background-fill-secondary-active: #2d2e40;
+  --semantic-color-border-secondary: #2d2e3b;
+  --semantic-color-border-edge: #2d2e3b;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+}
+
+:root.standard[data-color-scheme="dark"] {
+  --semantic-color-background-canvas: #1c1d28;
+  --semantic-color-background-surface: #171821;
+  --semantic-color-background-fill-secondary: #242532;
+  --semantic-color-background-fill-secondary-hover: #2a2b39;
+  --semantic-color-background-fill-secondary-active: #313245;
+  --semantic-color-border-secondary: #303141;
+  --semantic-color-border-edge: #303141;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+:root.standard:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #1c1d28;
+  --semantic-color-background-surface: #171821;
+  --semantic-color-background-fill-secondary: #242532;
+  --semantic-color-background-fill-secondary-hover: #2a2b39;
+  --semantic-color-background-fill-secondary-active: #313245;
+  --semantic-color-border-secondary: #303141;
+  --semantic-color-border-edge: #303141;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+}
+
+:root.light[data-color-scheme="dark"] {
+  --semantic-color-background-canvas: #242533;
+  --semantic-color-background-surface: #1f202b;
+  --semantic-color-background-fill-secondary: #2d2e3e;
+  --semantic-color-background-fill-secondary-hover: #323345;
+  --semantic-color-background-fill-secondary-active: #393b53;
+  --semantic-color-border-secondary: #393a4e;
+  --semantic-color-border-edge: #393a4e;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+:root.light:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #242533;
+  --semantic-color-background-surface: #1f202b;
+  --semantic-color-background-fill-secondary: #2d2e3e;
+  --semantic-color-background-fill-secondary-hover: #323345;
+  --semantic-color-background-fill-secondary-active: #393b53;
+  --semantic-color-border-secondary: #393a4e;
+  --semantic-color-border-edge: #393a4e;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+}
+
+:root.lighter[data-color-scheme="dark"] {
+  --semantic-color-background-canvas: #2b2c3d;
+  --semantic-color-background-surface: #262734;
+  --semantic-color-background-fill-secondary: #343548;
+  --semantic-color-background-fill-secondary-hover: #393a4f;
+  --semantic-color-background-fill-secondary-active: #41425e;
+  --semantic-color-border-secondary: #404158;
+  --semantic-color-border-edge: #404158;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+:root.lighter:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #2b2c3d;
+  --semantic-color-background-surface: #262734;
+  --semantic-color-background-fill-secondary: #343548;
+  --semantic-color-background-fill-secondary-hover: #393a4f;
+  --semantic-color-background-fill-secondary-active: #41425e;
+  --semantic-color-border-secondary: #404158;
+  --semantic-color-border-edge: #404158;
+  --semantic-color-border-primary: #a2a3a6;
+  --semantic-color-focus-ring: #dac8ff;
+  --semantic-color-text-primary: #ffffff;
+  --semantic-color-text-secondary: #c4c6c8;
+  --semantic-color-text-link: #dac8ff;
+  --semantic-color-text-information: #dac8ff;
+  --semantic-color-text-warning: #ffe4a2;
+  --semantic-color-text-negative: #ffb5ab;
+  --semantic-color-text-code: #ffffff;
+  --semantic-color-text-on-secondary-fill: #ffffff;
+  --semantic-color-background-fill-primary: #585897;
+  --semantic-color-background-fill-primary-hover: #6565ad;
+  --semantic-color-background-fill-primary-active: #585897;
+  --semantic-color-background-fill-selected: #585897;
+  --semantic-color-background-fill-selected-hover: #6565ad;
+  --semantic-color-background-fill-selected-active: #585897;
+  --semantic-color-text-positive: #8bf79d;
+  --semantic-color-text-code-keyword: #87c8ff;
+  --semantic-color-text-code-comment: #c4c6c8;
+  --semantic-color-text-code-function: #dac8ff;
+  --semantic-color-text-code-number: #ceecbe;
+  --semantic-color-text-code-punctuation: #dee0e2;
+  --semantic-color-text-code-string: #98a8ff;
+  --semantic-color-text-code-type: #abf0ff;
+  --semantic-color-text-code-variable: #ffffff;
+}
+}
+
+:root.day[data-color-scheme="light"] {
+  --semantic-color-background-canvas: #eeeff8;
+  --semantic-color-background-surface: #e6e6f6;
+  --semantic-color-background-fill-secondary: #fbfbfe;
+  --semantic-color-background-fill-secondary-hover: #d0cfeb;
+  --semantic-color-background-fill-secondary-active: #cfcfff;
+  --semantic-color-border-secondary: #cdcce6;
+  --semantic-color-border-edge: #cdcce6;
+  --semantic-color-border-primary: #626079;
+  --semantic-color-focus-ring: #7058d2;
+  --semantic-color-text-primary: #141423;
+  --semantic-color-text-secondary: #626079;
+  --semantic-color-text-link: #7058d2;
+  --semantic-color-text-information: #7058d2;
+  --semantic-color-text-warning: #8e5b01;
+  --semantic-color-text-negative: #b32707;
+  --semantic-color-text-code: #141423;
+  --semantic-color-text-on-secondary-fill: #141423;
+  --semantic-color-background-fill-primary: #7058d2;
+  --semantic-color-background-fill-primary-hover: #6046be;
+  --semantic-color-background-fill-primary-active: #7058d2;
+  --semantic-color-background-fill-selected: #7058d2;
+  --semantic-color-background-fill-selected-hover: #6046be;
+  --semantic-color-background-fill-selected-active: #7058d2;
+  --semantic-color-text-positive: #016c3e;
+  --semantic-color-text-code-keyword: #7058d2;
+  --semantic-color-text-code-comment: #66637c;
+  --semantic-color-text-code-function: #0466b3;
+  --semantic-color-text-code-number: #4a7137;
+  --semantic-color-text-code-punctuation: #3d3a51;
+  --semantic-color-text-code-string: #3b30b6;
+  --semantic-color-text-code-type: #057073;
+  --semantic-color-text-code-variable: #141423;
+}
+@media (prefers-color-scheme: light) {
+:root.day:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #eeeff8;
+  --semantic-color-background-surface: #e6e6f6;
+  --semantic-color-background-fill-secondary: #fbfbfe;
+  --semantic-color-background-fill-secondary-hover: #d0cfeb;
+  --semantic-color-background-fill-secondary-active: #cfcfff;
+  --semantic-color-border-secondary: #cdcce6;
+  --semantic-color-border-edge: #cdcce6;
+  --semantic-color-border-primary: #626079;
+  --semantic-color-focus-ring: #7058d2;
+  --semantic-color-text-primary: #141423;
+  --semantic-color-text-secondary: #626079;
+  --semantic-color-text-link: #7058d2;
+  --semantic-color-text-information: #7058d2;
+  --semantic-color-text-warning: #8e5b01;
+  --semantic-color-text-negative: #b32707;
+  --semantic-color-text-code: #141423;
+  --semantic-color-text-on-secondary-fill: #141423;
+  --semantic-color-background-fill-primary: #7058d2;
+  --semantic-color-background-fill-primary-hover: #6046be;
+  --semantic-color-background-fill-primary-active: #7058d2;
+  --semantic-color-background-fill-selected: #7058d2;
+  --semantic-color-background-fill-selected-hover: #6046be;
+  --semantic-color-background-fill-selected-active: #7058d2;
+  --semantic-color-text-positive: #016c3e;
+  --semantic-color-text-code-keyword: #7058d2;
+  --semantic-color-text-code-comment: #66637c;
+  --semantic-color-text-code-function: #0466b3;
+  --semantic-color-text-code-number: #4a7137;
+  --semantic-color-text-code-punctuation: #3d3a51;
+  --semantic-color-text-code-string: #3b30b6;
+  --semantic-color-text-code-type: #057073;
+  --semantic-color-text-code-variable: #141423;
+}
+}
+
+:root.haze[data-color-scheme="light"] {
+  --semantic-color-background-canvas: #e4e5f4;
+  --semantic-color-background-surface: #dcdcee;
+  --semantic-color-background-fill-secondary: #f5f4fd;
+  --semantic-color-background-fill-secondary-hover: #c6c5e3;
+  --semantic-color-background-fill-secondary-active: #c8c8fb;
+  --semantic-color-border-secondary: #c3c3de;
+  --semantic-color-border-edge: #c3c3de;
+  --semantic-color-border-primary: #5d5a73;
+  --semantic-color-focus-ring: #684fc8;
+  --semantic-color-text-primary: #141423;
+  --semantic-color-text-secondary: #5d5a73;
+  --semantic-color-text-link: #684fc8;
+  --semantic-color-text-information: #684fc8;
+  --semantic-color-text-warning: #865600;
+  --semantic-color-text-negative: #b32707;
+  --semantic-color-text-code: #141423;
+  --semantic-color-text-on-secondary-fill: #141423;
+  --semantic-color-background-fill-primary: #684fc8;
+  --semantic-color-background-fill-primary-hover: #5b3fb7;
+  --semantic-color-background-fill-primary-active: #684fc8;
+  --semantic-color-background-fill-selected: #684fc8;
+  --semantic-color-background-fill-selected-hover: #5b3fb7;
+  --semantic-color-background-fill-selected-active: #684fc8;
+  --semantic-color-text-positive: #00663a;
+  --semantic-color-text-code-keyword: #684fc8;
+  --semantic-color-text-code-comment: #605d77;
+  --semantic-color-text-code-function: #0264ac;
+  --semantic-color-text-code-number: #456b31;
+  --semantic-color-text-code-punctuation: #3d3a51;
+  --semantic-color-text-code-string: #362bb1;
+  --semantic-color-text-code-type: #056a6e;
+  --semantic-color-text-code-variable: #141423;
+}
+@media (prefers-color-scheme: light) {
+:root.haze:not([data-color-scheme]) {
+  --semantic-color-background-canvas: #e4e5f4;
+  --semantic-color-background-surface: #dcdcee;
+  --semantic-color-background-fill-secondary: #f5f4fd;
+  --semantic-color-background-fill-secondary-hover: #c6c5e3;
+  --semantic-color-background-fill-secondary-active: #c8c8fb;
+  --semantic-color-border-secondary: #c3c3de;
+  --semantic-color-border-edge: #c3c3de;
+  --semantic-color-border-primary: #5d5a73;
+  --semantic-color-focus-ring: #684fc8;
+  --semantic-color-text-primary: #141423;
+  --semantic-color-text-secondary: #5d5a73;
+  --semantic-color-text-link: #684fc8;
+  --semantic-color-text-information: #684fc8;
+  --semantic-color-text-warning: #865600;
+  --semantic-color-text-negative: #b32707;
+  --semantic-color-text-code: #141423;
+  --semantic-color-text-on-secondary-fill: #141423;
+  --semantic-color-background-fill-primary: #684fc8;
+  --semantic-color-background-fill-primary-hover: #5b3fb7;
+  --semantic-color-background-fill-primary-active: #684fc8;
+  --semantic-color-background-fill-selected: #684fc8;
+  --semantic-color-background-fill-selected-hover: #5b3fb7;
+  --semantic-color-background-fill-selected-active: #684fc8;
+  --semantic-color-text-positive: #00663a;
+  --semantic-color-text-code-keyword: #684fc8;
+  --semantic-color-text-code-comment: #605d77;
+  --semantic-color-text-code-function: #0264ac;
+  --semantic-color-text-code-number: #456b31;
+  --semantic-color-text-code-punctuation: #3d3a51;
+  --semantic-color-text-code-string: #362bb1;
+  --semantic-color-text-code-type: #056a6e;
+  --semantic-color-text-code-variable: #141423;
+}
+}
+:root:is(.day, .haze)[data-color-scheme="light"] :is([data-transcript-sender], [data-subagents-summary]) {
+  --semantic-color-text-primary: #5137b0;
+  --semantic-color-text-secondary: #5137b0;
+}
+@media (prefers-color-scheme: light) {
+:root:is(.day, .haze):not([data-color-scheme]) :is([data-transcript-sender], [data-subagents-summary]) {
+  --semantic-color-text-primary: #5137b0;
+  --semantic-color-text-secondary: #5137b0;
+}
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] :is([data-transcript-sender], [data-subagents-summary]) {
+  --semantic-color-text-primary: #dac8ff;
+  --semantic-color-text-secondary: #dac8ff;
+}
+@media (prefers-color-scheme: dark) {
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) :is([data-transcript-sender], [data-subagents-summary]) {
+  --semantic-color-text-primary: #dac8ff;
+  --semantic-color-text-secondary: #dac8ff;
+}
+}
+
+/* Recolour the existing inline Pi mark. Keep the native working sprite and
+   its alpha, timing, position and reduced-motion behaviour intact. */
+:root:is(.day, .haze)[data-color-scheme="light"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
+  fill: #5137b0;
+}
+:root:is(.day, .haze)[data-color-scheme="light"] span[aria-hidden="true"][data-working] {
+  filter: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
+}
+:root:is(.day, .haze)[data-color-scheme="light"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+  --working-dot: #5137b0;
+  opacity: .8;
+}
+@media (prefers-color-scheme: light) {
+:root:is(.day, .haze):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
+  fill: #5137b0;
+}
+:root:is(.day, .haze):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
+  filter: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
+}
+:root:is(.day, .haze):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+  --working-dot: #5137b0;
+  opacity: .8;
+}
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
+  fill: #dac8ff;
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] span[aria-hidden="true"][data-working] {
+  filter: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
+}
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+  --working-dot: #dac8ff;
+  opacity: .8;
+}
+@media (prefers-color-scheme: dark) {
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) svg[aria-hidden="true"][viewBox="0 0 4 4"][shape-rendering="crispEdges"] > rect[fill] {
+  fill: #dac8ff;
+}
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) span[aria-hidden="true"][data-working] {
+  filter: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
+}
+:root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) [data-subagents-summary] span[aria-hidden="true"]:not([data-working]):empty {
+  --working-dot: #dac8ff;
+  opacity: .8;
+}
+}
