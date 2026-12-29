@@ -684,7 +684,9 @@ span[aria-hidden="true"][data-working]::after {
   pointer-events: none;
   background-image: inherit;
   background-position: inherit;
-  background-size: auto 100%;
+  /* Use the same fractional step as Pi's offset. WebKit rounds a height-derived
+     strip width per frame, allowing the neighbouring frame to bleed in. */
+  background-size: calc(20 * var(--semantic-dimension-size-x-small)) 100%;
   background-repeat: no-repeat;
   filter: var(--phiolet-head);
 }

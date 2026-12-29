@@ -65,7 +65,8 @@ for (const [name, canvas] of Object.entries(palettes)) {
   }
   check(fills.size === 3, 'distinct mark colours');
   const working = document.querySelector('[data-working]');
-  working.style.backgroundPosition = '-160px 0px';
+  working.style.setProperty('--semantic-dimension-size-x-small', '16.75px');
+  working.style.backgroundPosition = '-167.5px 0px';
   for (const mark of [working, document.querySelector('#idle')]) {
     const dots = getComputedStyle(mark, '::before');
     const colors = new Set(dots.backgroundImage.match(/rgb\([^)]+\)/g));
@@ -78,7 +79,8 @@ for (const [name, canvas] of Object.entries(palettes)) {
     check(getComputedStyle(mark).backgroundSize === '0px 0px', 'original layer hidden');
   }
   const head = getComputedStyle(working, '::after');
-  check(head.backgroundPositionX === '-160px' && head.filter !== 'none', 'working head');
+  check(head.backgroundSize === '335px 100%', 'fractional sprite width');
+  check(head.backgroundPositionX === '-167.5px' && head.filter !== 'none', 'working head');
   for (const selector of ['[data-transcript-sender=agent]', '[data-transcript-sender-open]']) {
     check(css(selector).color === css('#normal').color, 'sender text');
     check(css(selector + ' > svg').marginInlineEnd === '6px', 'sender gap');
