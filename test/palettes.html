@@ -69,6 +69,11 @@ for (const [name, canvas] of Object.entries(palettes)) {
   for (const mark of [working, document.querySelector('#idle')]) {
     const dots = getComputedStyle(mark, '::before');
     const colors = new Set(dots.backgroundImage.match(/rgb\([^)]+\)/g));
+    for (const color of colors) {
+      const channels = color.match(/\d+/g).map(Number);
+      const spread = Math.max(...channels) - Math.min(...channels);
+      check(spread >= 20 && spread <= 80, 'muted dot base');
+    }
     check(dots.content !== 'none' && colors.size === 3, 'three dot colours');
     check(getComputedStyle(mark).backgroundSize === '0px 0px', 'original layer hidden');
   }

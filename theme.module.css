@@ -496,9 +496,9 @@
 }
 :root:is(.day, .haze)[data-color-scheme="light"] {
   --phiolet-dots: "";
-  --phiolet-dot-a: #456b31;
-  --phiolet-dot-b: #0466b3;
-  --phiolet-dot-c: #7058d2;
+  --phiolet-dot-a: #53644a;
+  --phiolet-dot-b: #315e80;
+  --phiolet-dot-c: #6a6097;
   --phiolet-head: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
 }
 /* Leave label and status colours to Pi. The clickable sender nests its icon in a button. */
@@ -509,9 +509,9 @@
 @media (prefers-color-scheme: light) {
 :root:is(.day, .haze):not([data-color-scheme]) {
   --phiolet-dots: "";
-  --phiolet-dot-a: #456b31;
-  --phiolet-dot-b: #0466b3;
-  --phiolet-dot-c: #7058d2;
+  --phiolet-dot-a: #53644a;
+  --phiolet-dot-b: #315e80;
+  --phiolet-dot-c: #6a6097;
   --phiolet-head: brightness(0) invert(22.338%) sepia(1) hue-rotate(212.266deg) saturate(6.09);
 }
 :root:is(.day, .haze):not([data-color-scheme])
@@ -521,9 +521,9 @@
 }
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] {
   --phiolet-dots: "";
-  --phiolet-dot-a: #ceecbe;
-  --phiolet-dot-b: #87c8ff;
-  --phiolet-dot-c: #dac8ff;
+  --phiolet-dot-a: #d9e7d2;
+  --phiolet-dot-b: #a5c3db;
+  --phiolet-dot-c: #d4cce5;
   --phiolet-head: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
 }
 :root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"]
@@ -533,9 +533,9 @@
 @media (prefers-color-scheme: dark) {
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) {
   --phiolet-dots: "";
-  --phiolet-dot-a: #ceecbe;
-  --phiolet-dot-b: #87c8ff;
-  --phiolet-dot-c: #dac8ff;
+  --phiolet-dot-a: #d9e7d2;
+  --phiolet-dot-b: #a5c3db;
+  --phiolet-dot-c: #d4cce5;
   --phiolet-head: brightness(0) invert(67.044%) sepia(1) hue-rotate(218.185deg) saturate(.913);
 }
 :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme])
