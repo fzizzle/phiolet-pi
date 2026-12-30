@@ -690,3 +690,69 @@ span[aria-hidden="true"][data-working]::after {
   background-repeat: no-repeat;
   filter: var(--phiolet-head);
 }
+
+/* Keep Send, Stop and the optional microphone the same size as the composer changes state. */
+button:is([data-composer-send], [data-composer-stop], [data-voice-state]) {
+  --phiolet-control-size: 36px;
+  --phiolet-control-fill: #6565ad;
+}
+button[data-voice-state] {
+  --phiolet-control-fill: #315e80;
+}
+@media (hover: hover) {
+  button:is([data-composer-send], [data-composer-stop]):hover:not(:disabled, [aria-disabled="true"]) {
+    --phiolet-control-fill: #585897;
+  }
+}
+@media (any-pointer: coarse), (max-width: 600px) {
+  button:is([data-composer-send], [data-composer-stop], [data-voice-state]) {
+    --phiolet-control-size: 44px;
+  }
+}
+:root:is(.day, .haze)[data-color-scheme="light"],
+:root:is(.deep, .between, .standard, .light, .lighter)[data-color-scheme="dark"] {
+  & button:is([data-composer-send], [data-composer-stop], [data-voice-state]) {
+    --semantic-dimension-size-medium: var(--phiolet-control-size);
+    color: #fff;
+    border-radius: 50%;
+    background-color: var(--phiolet-control-fill);
+    box-shadow: none;
+    outline-color: var(--semantic-color-text-link);
+    outline-offset: 1px;
+  }
+  & button[data-composer-stop] > svg {
+    background: linear-gradient(currentColor, currentColor) center / 10px 10px no-repeat;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root:is(.day, .haze):not([data-color-scheme]) {
+    & button:is([data-composer-send], [data-composer-stop], [data-voice-state]) {
+      --semantic-dimension-size-medium: var(--phiolet-control-size);
+      color: #fff;
+      border-radius: 50%;
+      background-color: var(--phiolet-control-fill);
+      box-shadow: none;
+      outline-color: var(--semantic-color-text-link);
+      outline-offset: 1px;
+    }
+    & button[data-composer-stop] > svg {
+      background: linear-gradient(currentColor, currentColor) center / 10px 10px no-repeat;
+    }
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:is(.deep, .between, .standard, .light, .lighter):not([data-color-scheme]) {
+    & button:is([data-composer-send], [data-composer-stop], [data-voice-state]) {
+      --semantic-dimension-size-medium: var(--phiolet-control-size);
+      color: #fff;
+      border-radius: 50%;
+      background-color: var(--phiolet-control-fill);
+      box-shadow: none;
+      outline-color: var(--semantic-color-text-link);
+      outline-offset: 1px;
+    }
+    & button[data-composer-stop] > svg {
+      background: linear-gradient(currentColor, currentColor) center / 10px 10px no-repeat;
+    }
+  }
+}
