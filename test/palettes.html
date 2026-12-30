@@ -39,7 +39,7 @@ const glyph = (d, state) => {
 const icons = probes.map(d => glyph(d));
 const unchanged = [glyph('M0 0'), glyph(probes[0], 'negative'), glyph(probes[1], 'failed'), glyph(probes[2], 'error')];
 const failures = [];
-const palettes = {deep:'#16161e', between:'#191a23', standard:'#1c1d28', light:'#242533', lighter:'#2b2c3d', day:'#eeeff8', haze:'#e4e5f4'};
+const palettes = {deep:'#16161e', between:'#191a23', standard:'#1c1d28', light:'#242533', lighter:'#2b2c3d', day:'#f0f1f9', haze:'#e7e7f5'};
 for (const [name, canvas] of Object.entries(palettes)) {
   const day = ['day', 'haze'].includes(name);
   root.dataset.colorScheme = day ? 'light' : 'dark';
@@ -48,7 +48,36 @@ for (const [name, canvas] of Object.entries(palettes)) {
   const rgb = day ? 'rgb(81, 55, 176)' : 'rgb(218, 200, 255)';
   const check = (condition, role) => { if (!condition) failures.push(name + ': ' + role); };
   check(token('background-canvas') === canvas, 'canvas');
-  check(token('text-information') === token('text-link'), 'control accent');
+  if (day) {
+    const ratio = (ink, paper) => luminance(token(ink)) / luminance(token(paper));
+    const fills = ['canvas', 'surface', 'fill-ghost-hover', 'fill-ghost-active', 'fill-ghost-neutral-active'];
+    const inks = ['primary', 'secondary', 'link', 'information', 'positive', 'negative', 'warning',
+      'code-keyword', 'code-comment', 'code-function', 'code-number', 'code-string', 'code-type',
+      ...[1, 2, 3, 4, 5, 6].map(i => 'message-sender-' + i)];
+    for (const role of ['', '-information', '-negative', '-positive', '-warning']) {
+      for (const state of ['', '-hover', '-active']) fills.push('fill-secondary' + role + state);
+    }
+    for (const fill of fills) {
+      const paper = 'background-' + fill;
+      for (const ink of inks) check(ratio(paper, 'text-' + ink) >= 4.5, ink + ' on ' + fill);
+      if (fill === 'canvas' || ['fill-secondary', 'fill-secondary-hover', 'fill-secondary-active'].includes(fill)) {
+        check(ratio(paper, 'border-edge') >= 3, 'field edge on ' + fill);
+      }
+      for (const mark of ['background-switch', 'border-primary', 'focus-ring']) {
+        check(ratio(paper, mark) >= 3, mark + ' on ' + fill);
+      }
+    }
+    for (const fill of ['primary', 'selected', 'secondary']) {
+      const key = 'background-fill-' + fill;
+      check(ratio(key, key + '-hover') > 1 && ratio(key + '-hover', key + '-active') > 1, fill + ' states');
+    }
+    check(ratio('background-fill-secondary-active', 'background-canvas') > 1, 'raised while pressed');
+    for (const state of ['', '-hover', '-active']) {
+      check(ratio('text-on-primary-fill', 'background-fill-primary' + state) >= 4.5, 'action' + state);
+    }
+  } else {
+    check(token('text-information') === token('text-link'), 'control accent');
+  }
   check(icons.every(icon => getComputedStyle(icon).fill === rgb), 'tool icons');
   check(unchanged.every(icon => getComputedStyle(icon).fill === 'rgb(255, 0, 0)'), 'other and error icons');
   const regions = [['228', day ? 'keyword' : 'function'], ['79', 'string'], ['234', 'type']];

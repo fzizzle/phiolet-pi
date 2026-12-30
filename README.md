@@ -4,7 +4,7 @@
 
 ![Phiolet dark on desktop: a charcoal project sidebar, a TypeScript example with lilac and blue syntax, and a violet Send button.](docs/screenshots/dark.png)
 
-**Phiolet Day** shows the same conversation on a pale lavender background. Compare the code, table rows and message composer in both views.
+**Phiolet Day** shows the same conversation on a pale lavender background. In both Day and Day Haze, the message box stays lighter than the page as you hover and press.
 
 ![Phiolet Day on desktop: the same trail map conversation with dark text and a white code block.](docs/screenshots/light.png)
 
@@ -35,7 +35,7 @@ Choose **Pi default** for either scheme to leave it untouched. Disable Phiolet i
 
 ## Check the theme
 
-Open `test/palettes.html` in a browser to check the unbundled CSS, including label contrast, system appearance, marks and reset. In Pi Roam, confirm the plugin is loaded, switch schemes, and check running and idle subagents. The server facet only registers two personal preferences; the web facet applies scoped CSS. No external dependencies or network requests are needed by the theme.
+Open `test/palettes.html` in a browser to check the unbundled CSS, including light text and control contrast, interaction states, system appearance, marks and reset. In Pi Roam, confirm the plugin is loaded, switch schemes, and check running and idle subagents. The server facet only registers two personal preferences; the web facet applies scoped CSS. No external dependencies or network requests are needed by the theme.
 
 ## Credits
 
