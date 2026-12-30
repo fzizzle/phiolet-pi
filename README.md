@@ -1,6 +1,18 @@
 # Phiolet for Pi Roam
 
-The [Phiolet](https://github.com/fzizzle/phiolet) palette for Pi Roam's interface and syntax tokens. Violet accents highlight controls and bot, terminal and code icons. Sender and subagent labels keep their normal text colours. The six-dot indicator keeps green, blue and violet dots visible underneath the moving highlight, even at small sizes. The inline Pi mark uses a three-colour Phiolet palette: lilac, periwinkle and ice blue in dark mode; violet, indigo and teal in light mode. The plugin styles Pi's existing artwork in place; it doesn't replace or bundle it.
+[Phiolet](https://github.com/fzizzle/phiolet) brings five dark palettes and two light palettes to Pi Roam. Choose a palette for each appearance and let Pi follow your system settings.
+
+![Phiolet dark on desktop: a charcoal project sidebar, a TypeScript example with lilac and blue syntax, and a violet Send button.](docs/screenshots/dark.png)
+
+**Phiolet Day** shows the same conversation on a pale lavender background. Compare the code, table rows and message composer in both views.
+
+![Phiolet Day on desktop: the same trail map conversation with dark text and a white code block.](docs/screenshots/light.png)
+
+### On a phone
+
+| Phiolet | Phiolet Day |
+| :---: | :---: |
+| ![Dark mobile chat with a TypeScript function and route distances.](docs/screenshots/dark-phone.png) | ![Light mobile chat with the same code, table and draft message.](docs/screenshots/light-phone.png) |
 
 ## Install
 
