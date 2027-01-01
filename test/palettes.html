@@ -16,6 +16,7 @@
   <span aria-hidden="true" data-working></span><span aria-hidden="true" id="idle"></span>
   <span data-subagents-count="all">3</span><span data-subagents-count="failed">1</span>
 </div>
+<button data-composer-send>Send</button><button id="mic">Mic</button>
 <output>Not run</output>
 <script>
 const root = document.documentElement;
@@ -26,6 +27,9 @@ function luminance(hex) {
     .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
   return .2126 * r + .7152 * g + .0722 * b + .05;
 }
+const hex = color => '#' + color.match(/[\d.]+/g).slice(0, 3)
+  .map(v => Math.round(v * (color.startsWith('color(') ? 255 : 1)).toString(16).padStart(2, '0')).join('');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Single synthetic segments exercise the selectors without bundling any icons.
 const probes = ['M192-384q-40 1 1 1', 'M168-192q-29.7 1 1 1', 'M336-240 96-480l1 1'];
 const glyph = (d, state) => {
@@ -95,7 +99,6 @@ for (const [name, canvas] of Object.entries(palettes)) {
   check(fills.size === 3, 'distinct mark colours');
   const working = document.querySelector('[data-working]');
   working.style.setProperty('--semantic-dimension-size-x-small', '16.75px');
-  working.style.backgroundPosition = '-167.5px 0px';
   for (const mark of [working, document.querySelector('#idle')]) {
     const dots = getComputedStyle(mark, '::before');
     const colors = new Set(dots.backgroundImage.match(/rgb\([^)]+\)/g));
@@ -108,8 +111,18 @@ for (const [name, canvas] of Object.entries(palettes)) {
     check(getComputedStyle(mark).backgroundSize === '0px 0px', 'original layer hidden');
   }
   const head = getComputedStyle(working, '::after');
-  check(head.backgroundSize === '335px 100%', 'fractional sprite width');
-  check(head.backgroundPositionX === '-167.5px' && head.filter !== 'none', 'working head');
+  check(head.backgroundImage.match(/radial-gradient\(/g)?.length === 3, 'three head dots');
+  check(head.backgroundImage.includes(rgb), 'head colour');
+  check(head.animationName === (reduced ? 'none' : 'phiolet-run'), 'head motion');
+  const send = css('[data-composer-send]').color;
+  check(send === 'rgb(255, 255, 255)', 'send ink');
+  for (const [state, ink] of [['idle', 'link'], ['recording', 'negative']]) {
+    document.querySelector('#mic').dataset.voiceState = state;
+    const mic = css('#mic');
+    check(mic.color !== send && hex(mic.color) === token('text-' + ink), state + ' microphone ink');
+    const ratio = luminance(hex(mic.color)) / luminance(hex(mic.backgroundColor));
+    check(Math.max(ratio, 1 / ratio) >= 3, state + ' microphone contrast');
+  }
   for (const selector of ['[data-transcript-sender=agent]', '[data-transcript-sender-open]']) {
     check(css(selector).color === css('#normal').color, 'sender text');
     check(css(selector + ' > svg').marginInlineEnd === '6px', 'sender gap');
@@ -127,5 +140,5 @@ const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'standard' :
 if (token('background-canvas') !== palettes[system]) failures.push('system');
 root.className = '';
 if (getComputedStyle(document.querySelector('[data-working]'), '::before').content !== 'none' || token('background-canvas')) failures.push('reset');
-document.querySelector('output').textContent = failures.length ? failures.join(', ') : 'PASS: all seven palettes, system and reset';
+document.querySelector('output').textContent = failures.length ? failures.join(', ') : 'PASS: all seven palettes, system and reset' + (reduced ? ', reduced motion' : '');
 </script>
